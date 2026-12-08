@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>One Manager, Multiple Hats</title>
+
+<style>
+
+body{
+font-family:Segoe UI,sans-serif;
+background:#f4f7fb;
+padding:20px;
+}
+
+h1{
+text-align:center;
+color:#0F4C81;
+}
+
+.instructions{
+background:white;
+padding:15px;
+border-radius:10px;
+margin-bottom:20px;
+}
+
+.container{
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.bucket{
+flex:1;
+min-width:250px;
+background:white;
+border:3px dashed #0F4C81;
+border-radius:12px;
+padding:15px;
+min-height:300px;
+}
+
+.bucket h2{
+text-align:center;
+color:#0F4C81;
+}
+
+.cards{
+margin-top:20px;
+background:white;
+padding:15px;
+border-radius:10px;
+}
+
+.card{
+background:#FFB000;
+padding:12px;
+margin:10px;
+border-radius:8px;
+cursor:move;
+font-weight:600;
+}
+
+button{
+background:#0F4C81;
+color:white;
+border:none;
+padding:12px 20px;
+border-radius:6px;
+margin:10px;
+cursor:pointer;
+}
+
+#result{
+font-size:22px;
+font-weight:bold;
+color:green;
+margin-top:20px;
+text-align:center;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>🎩 One Manager, Multiple Hats</h1>
+
+<div class="instructions">
+Drag each statement into the correct category.
+</div>
+
+<div class="cards" id="cards">
+
+<div class="card" draggable="true" id="c1">Sets this quarter's targets</div>
+<div class="card" draggable="true" id="c2">Reviews your performance against goals</div>
+<div class="card" draggable="true" id="c3">Clarifies priorities and deadlines</div>
+
+<div class="card" draggable="true" id="c4">Shows you how to use the new system</div>
+<div class="card" draggable="true" id="c5">Runs a skills workshop</div>
+<div class="card" draggable="true" id="c6">Teaches you a step-by-step process</div>
+
+<div class="card" draggable="true" id="c7">Talks about career paths over the years</div>
+<div class="card" draggable="true" id="c8">Builds your confidence and judgement</div>
+<div class="card" draggable="true" id="c9">Supports your long-term growth</div>
+<div class="card" draggable="true" id="c10">Helps you reflect on where you want to grow</div>
+
+</div>
+
+<div class="container">
+
+<div class="bucket" id="Manager">
+<h2>Manager</h2>
+</div>
+
+<div class="bucket" id="Trainer">
+<h2>Trainer</h2>
+</div>
+
+<div class="bucket" id="Mentor">
+<h2>Mentor</h2>
+</div>
+
+</div>
+
+<center>
+<button onclick="checkAnswers()">Submit</button>
+<button onclick="showAnswers()">Reveal Answers</button>
+</center>
+
+<div id="result"></div>
+
+<script>
+
+let dragged;
+
+document.querySelectorAll('.card').forEach(card=>{
+
+card.addEventListener('dragstart',()=>{
+dragged=card;
+});
+
+});
+
+document.querySelectorAll('.bucket').forEach(bucket=>{
+
+bucket.addEventListener('dragover',(e)=>{
+e.preventDefault();
+});
+
+bucket.addEventListener('drop',()=>{
+bucket.appendChild(dragged);
+});
+
+});
+
+function checkAnswers(){
+
+const answers = {
+
+Manager:['c1','c2','c3'],
+Trainer:['c4','c5','c6'],
+Mentor:['c7','c8','c9','c10']
+
+};
+
+let score=0;
+
+for(let bucket in answers){
+
+answers[bucket].forEach(id=>{
+
+const card=document.getElementById(id);
+
+if(card.parentElement.id===bucket){
+score++;
+}
+
+});
+
+}
+
+document.getElementById("result").innerHTML=
+"✅ Your Score: "+score+"/10";
+
+}
+
+function showAnswers(){
+
+const answers = {
+
+Manager:['c1','c2','c3'],
+Trainer:['c4','c5','c6'],
+Mentor:['c7','c8','c9','c10']
+
+};
+
+for(let bucket in answers){
+
+answers[bucket].forEach(id=>{
+
+document.getElementById(bucket)
+.appendChild(document.getElementById(id));
+
+});
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
